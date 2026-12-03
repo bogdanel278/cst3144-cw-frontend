@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=devide-width", initial-scale=1.0>
+    <title> After School Lessons</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.js"></script>
+
+</head>
+<body>
+    <div id="app">
+        <h1>{{ siteName }} </h1>
+    <div v-for="lesson in lessons" :key="lesson.id">
+        <i :class="lesson.icon"></i>
+        <h2>{{lesson.topic}}</h2>
+        <p>Location: {{lesson.location}}</p>
+        <p>Price : {{lesson.price}}</p>
+        <p>Spaces : {{lesson.space}}</p>
+    </div>
+    </div>
+<script>
+    const { createApp } = Vue;
+    createApp({
+        data() {
+            return {
+                siteName: "After School Lessons",
+                lessons: [
+                    { id: 1, topic: "Maths", location: "Hendon", price: 100, space: 5, icon: "fa-solid fa-calculator" },
+                    { id: 2, topic: "English", location: "Colindale", price: 80, space: 5, icon: "fa-solid fa-book" }
+                ]
+            };
+        }
+    }).mount('#app');
+</script>
+
+</body>
+</html>
