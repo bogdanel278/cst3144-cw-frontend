@@ -135,14 +135,24 @@
         body: JSON.stringify(order)
     })
         .then(response => response.json())
-        .then(data =>{
-            this.orderMessage ="Thank you " + this.name + ", your order has been submitted";
+             .then(data => {
+            const lessonIDs=[...new Set(this.cart)];
+            lessonIDs.forEach(id => {
+                const lesson = this.lessons.find(lesson => lesson._id === id);
+                fetch("https://m01034693-after-school.onrender.com/lessons/" + id, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body:JSON.stringify({ space: lesson.space})
+                })
+                    .catch(error => console.error("Could not update spaces", error));
+            });
+            this.orderMessage ="Thank you " + this.name+ ", your order has been submitted";
             this.cart=[];
             this.name="";
             this.phone="";
-            this.showCart =false;
+            this.showCart= false;
         })
-        .catch(error => console.error("Could not save order", error));
+        .catch(error=>console.error("Could not save order", error));
 }
         },
         mounted(){
