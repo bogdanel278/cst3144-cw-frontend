@@ -16,6 +16,7 @@
         <button @click="toggleCart" :disabled="cart.length === 0">
             <i class="fa-solid fa-cart-shopping"></i> Cart ({{ cart.length }})
         </button>
+        <p v-if="orderMessage">{{orderMessage}}</p>
 
         <!-- LESSONS PAGE -->
         <div v-if="!showCart">
@@ -49,9 +50,17 @@
             <h2>Shopping Cart</h2>
             <div v-for="(item, index) in cartItems" :key="index">
                 <i :class="item.icon"></i>
-                {{ item.topic }} – {{ item.location }} – £{{ item.price }}
+                {{ item.topic }} - {{ item.location }} – £{{ item.price }}
                 <button @click="removeFromCart(index)">Remove</button>
             </div>
+            <h3>Checkout</h3>
+            <label>Name:<input v-model="name"> </label>
+            <span v-if= "name && !isNameValid">Letters only</span>
+            <br>
+            <label>Phone: <input v-model="phone"></label>
+            <span v-if="phone && !isPhoneValid">Numbers only</span>
+            <br>
+            <button @click="checkout" :disabled="!canCheckout">Checkout</button>
         </div>
     </div>
 <script>
@@ -75,7 +84,10 @@
                                 sortAttribute: "topic",
                 sortOrder: "asc",
                 cart: [],
-                showCart: false
+                showCart: false,
+                name:"",
+                phone:"",
+                orderMessage:""
             };
         },
         computed: {
@@ -91,6 +103,15 @@
             },
             cartItems() {
                 return this.cart.map(id => this.lessons.find(lesson => lesson.id === id));
+            },
+            isNameValid() {
+                return /^[A-Za-z ]+$/.test(this.name.trim());
+            },
+            isPhoneValid() {
+                return /^[0-9]+$/.test(this.phone);
+            },
+            canCheckout() {
+                return this.isNameValid && this.isPhoneValid;
             }
         },
         methods: {
@@ -111,6 +132,13 @@
                 if (this.cart.length === 0) {
                     this.showCart = false;
                 }
+            },
+            checkout(){
+                this.orderMessage="Thank you "+ this.name+", your order has been submitted";
+                this.cart=[];
+                this.name="";
+                this.phone="";
+                this.showCart=false;
             }
         }
     }).mount('#app');
