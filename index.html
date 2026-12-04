@@ -2,7 +2,7 @@
 <html lang="en"> 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">      
     <title> After School Lessons</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
@@ -122,13 +122,28 @@
                     this.showCart = false;
                 }
             },
-            checkout(){
-                this.orderMessage="Thank you "+ this.name+", your order has been submitted";
-                this.cart=[];
-                this.name="";
-                this.phone="";
-                this.showCart=false;
-            }
+            checkout() {
+    const order = {
+        name: this.name,
+        phone: this.phone,
+        lessonIDs: this.cart,
+        spaces: this.cart.length
+    };
+    fetch("https://m01034693-after-school.onrender.com/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(order)
+    })
+        .then(response => response.json())
+        .then(data =>{
+            this.orderMessage ="Thank you " + this.name + ", your order has been submitted";
+            this.cart=[];
+            this.name="";
+            this.phone="";
+            this.showCart =false;
+        })
+        .catch(error => console.error("Could not save order", error));
+}
         },
         mounted(){
             fetch("https://m01034693-after-school.onrender.com/lessons").then(response=>response.json()).then(data=>{
